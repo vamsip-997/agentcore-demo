@@ -5,6 +5,8 @@ on:
 
 env:
   AWS_REGION: us-west-1
+  AGENT_NAME: strands_agent
+  ECR_REPOSITORY: strands_agent_demo
 
 permissions:
   id-token: write
