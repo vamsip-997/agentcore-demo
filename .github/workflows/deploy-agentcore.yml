@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 env:
-  AWS_REGION: us-west-1
+  AWS_REGION: us-west-2
   AGENT_NAME: strands_agent
   ECR_REPOSITORY: strands_agent_demo
 

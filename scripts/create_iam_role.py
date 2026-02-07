@@ -4,7 +4,7 @@ IAM Role Creation Script for Amazon Bedrock AgentCore
 This script sets up AWS Identity and Access Management (IAM) roles for Amazon Bedrock AgentCore agents. The roles provide access to Amazon Bedrock models, Amazon Elastic Container Registry (Amazon ECR), and Amazon CloudWatch.
 
 Usage:
-    python create_iam_role.py --agent-name myagent --region us-west-1
+    python create_iam_role.py --agent-name myagent --region us-west-2
 
 The script creates a role named "AgentCoreRole-{sanitized_agent_name}" and saves
 the role ARN to "role_arn.txt" for use by other deployment scripts.
@@ -207,7 +207,7 @@ def main():
         formatter_class=RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  python create_iam_role.py --agent-name myagent --region us-west-1
+  python create_iam_role.py --agent-name myagent --region us-west-2
   python create_iam_role.py --agent-name "My Custom Agent" --region eu-west-1
 
 The script will:
@@ -219,7 +219,7 @@ The script will:
     parser.add_argument("--agent-name", required=True,
                        help="Name of the agent (will be sanitized for AWS)")
     parser.add_argument("--region", required=True,
-                       help="AWS region for the role (e.g., us-west-1)")
+                       help="AWS region for the role (e.g., us-west-2)")
     
     args = parser.parse_args()
     

@@ -112,7 +112,7 @@ agent = Agent(
 Modify deployment settings in `.github/workflows/deploy-agentcore.yml`:
 ```yaml
 env:
-  AWS_REGION: us-west-1  # Change region if needed
+  AWS_REGION: us-west-2  # Change region if needed
 
 # In the Set environment variables step:
 AGENT_NAME: "strands_agent"  # Customize agent name
@@ -131,24 +131,24 @@ pip install pytest black isort flake8
 ### 2. Manual Deployment
 ```bash
 # Create IAM role
-python scripts/create_iam_role.py --agent-name myagent --region us-west-1
+python scripts/create_iam_role.py --agent-name myagent --region us-west-2
 
 # Create Bedrock guardrail (optional)
-python scripts/create_guardrail.py --region us-west-1
+python scripts/create_guardrail.py --region us-west-2
 
 # Deploy agent with container URI (auto-update enabled by default)
 python scripts/deploy_agent.py \
   --agent-name myagent \
-  --region us-west-1 \
-  --container-uri "123456789012.dkr.ecr.us-west-1.amazonaws.com/myagent:latest" \
+  --region us-west-2 \
+  --container-uri "123456789012.dkr.ecr.us-west-2.amazonaws.com/myagent:latest" \
   --auto-update-on-conflict
 
 # Test deployment
-python scripts/test_agent.py --agent-name myagent --region us-west-1
+python scripts/test_agent.py --agent-name myagent --region us-west-2
 
 # Clean up old ECR images
 python scripts/cleanup_ecr.py \
-  --region us-west-1 \
+  --region us-west-2 \
   --repository-name myagent \
   --keep-count 5
 ```

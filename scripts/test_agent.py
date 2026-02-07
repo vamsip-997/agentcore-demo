@@ -7,7 +7,7 @@ It validates agent functionality by sending various test prompts and verifying
 responses, ensuring the agent is working correctly after deployment.
 
 Usage:
-    python test_agent.py --agent-name myagent --region us-west-1
+    python test_agent.py --agent-name myagent --region us-west-2
 
 The script will:
 1. Read agent ARN from deployment_info.txt
@@ -187,7 +187,7 @@ def main():
         formatter_class=RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  python test_agent.py --agent-name myagent --region us-west-1
+  python test_agent.py --agent-name myagent --region us-west-2
 
 Test Coverage:
 - Mathematical calculations (calculator tool)

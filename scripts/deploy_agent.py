@@ -7,7 +7,7 @@ It includes ARM64 architecture support, ECR repository management, and enhanced
 security scanning configuration.
 
 Usage:
-    python deploy_agent.py --agent-name myagent --region us-west-1 
+    python deploy_agent.py --agent-name myagent --region us-west-2 
                           --entrypoint agents/strands_agent.py 
                           --requirements-file agents/requirements.txt
 """
@@ -152,18 +152,18 @@ def main():
         epilog="""
 Examples:
   # Deploy with auto-update (default behavior)
-  python deploy_agent.py --agent-name myagent --region us-west-1 \\
+  python deploy_agent.py --agent-name myagent --region us-west-2 \\
                         --entrypoint agents/strands_agent.py \\
                         --requirements-file agents/requirements.txt
 
   # Explicitly enable auto-update
-  python deploy_agent.py --agent-name myagent --region us-west-1 \\
+  python deploy_agent.py --agent-name myagent --region us-west-2 \\
                         --entrypoint agents/strands_agent.py \\
                         --requirements-file agents/requirements.txt \\
                         --auto-update-on-conflict
 
   # Fail if agent already exists (no auto-update)
-  python deploy_agent.py --agent-name myagent --region us-west-1 \\
+  python deploy_agent.py --agent-name myagent --region us-west-2 \\
                         --entrypoint agents/strands_agent.py \\
                         --requirements-file agents/requirements.txt \\
                         --no-auto-update
@@ -173,7 +173,7 @@ Examples:
     parser.add_argument("--agent-name", required=True, 
                        help="Name of the agent to deploy")
     parser.add_argument("--region", required=True,
-                       help="AWS region for deployment (e.g., us-west-1)")
+                       help="AWS region for deployment (e.g., us-west-2)")
     parser.add_argument("--container-uri", required=True,
                        help="ECR container URI for the agent")
     parser.add_argument("--auto-update-on-conflict", action="store_true", default=True,

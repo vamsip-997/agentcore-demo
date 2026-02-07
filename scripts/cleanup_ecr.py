@@ -13,7 +13,7 @@ Key Features:
 - Comprehensive error handling for repository operations
 
 Usage:
-    python cleanup_ecr.py --region us-west-1 --keep-count 9
+    python cleanup_ecr.py --region us-west-2 --keep-count 9
 
 The script will:
 1. List all ECR repositories in the region
@@ -123,8 +123,8 @@ def main():
         formatter_class=RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  python cleanup_ecr.py --region us-west-1
-  python cleanup_ecr.py --region us-west-1 --keep-count 10
+  python cleanup_ecr.py --region us-west-2
+  python cleanup_ecr.py --region us-west-2 --keep-count 10
 
 Safety Features:
 - Only processes repositories with 'agentcore' in the name
